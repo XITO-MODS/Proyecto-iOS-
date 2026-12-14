@@ -1,0 +1,46 @@
+name: Build iOS IPA (Unsigned)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+
+      - name: Generar proyecto .xcodeproj
+        run: xcodegen generate
+
+      - name: Compilar app (Release, sin firma)
+        run: |
+          xcodebuild \
+            -project MyMetalEngine.xcodeproj \
+            -scheme MyMetalEngine \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+      - name: Empaquetar en .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/MyMetalEngine.app Payload/
+          zip -r MyMetalEngine.ipa Payload
+
+      - name: Subir .ipa como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyMetalEngine-IPA
+          path: MyMetalEngine.ipa
+          retention-days: 7
