@@ -1,0 +1,25 @@
+name: MyMetalEngine
+options:
+  bundleIdPrefix: com.tuusuario
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.4"
+
+targets:
+  MyMetalEngine:
+    type: application
+    platform: iOS
+    sources:
+      - path: MyMetalEngine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tuusuario.mymetalengine
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait"
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.9"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
